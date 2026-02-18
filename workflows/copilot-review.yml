@@ -1,0 +1,30 @@
+name: Copilot Code Review
+
+on:
+  pull_request:
+    types: [opened, ready_for_review, synchronize]
+    paths:
+      - '**.ts'
+      - '**.tsx'
+      - '**.js'
+      - '**.jsx'
+      - '**.vue'
+      - '**.css'
+      - '**.scss'
+      - '**.html'
+
+jobs:
+  copilot-review:
+    runs-on: ubuntu-latest
+    # Evita correr en PRs de Dependabot u otros bots
+    if: github.actor != 'dependabot[bot]'
+    
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Request Copilot Review
+        uses: github/copilot-code-review-action@v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
